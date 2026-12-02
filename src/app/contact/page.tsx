@@ -21,43 +21,41 @@ async function ContactContent({
   const { product } = await searchParams;
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-2">
-      <ContactForm defaultProduct={product ?? ""} />
+    <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="module px-10 py-12 sm:px-16 sm:py-16 bg-white">
+        <ContactForm defaultProduct={product ?? ""} />
+      </div>
 
-      <div>
-        <div className="rounded-2xl border border-[#dfe3e6] bg-[#f5f8fa] p-6">
-          <h2 className="text-lg font-bold text-[#30363c]">Email</h2>
-          <a
-            href={`mailto:${company.email}`}
-            className="mt-2 inline-block font-semibold text-[#10847e] hover:underline"
-          >
-            {company.email}
-          </a>
+      <div className="module px-10 py-12 sm:px-16 sm:py-16 bg-dark text-white">
+        <h2 className="text-lg font-extrabold">Email</h2>
+        <a
+          href={`mailto:${company.email}`}
+          className="mt-2 inline-block font-semibold text-brand-lime hover:underline"
+        >
+          {company.email}
+        </a>
 
-          <h2 className="mt-6 text-lg font-bold text-[#30363c]">
-            Sales contacts
-          </h2>
-          <ul className="mt-3 space-y-3">
-            {company.contacts.map((c) => (
-              <li
-                key={c.phone}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#dfe3e6] bg-white px-4 py-3"
+        <h2 className="mt-8 text-lg font-extrabold">Sales contacts</h2>
+        <ul className="mt-4 space-y-3">
+          {company.contacts.map((c) => (
+            <li
+              key={c.phone}
+              className="flex items-center justify-between gap-3 rounded-xl bg-white/8 px-4 py-3 ring-1 ring-white/10"
+            >
+              <span className="font-semibold">{c.name}</span>
+              <a
+                href={`tel:${c.phone.replace(/\s/g, "")}`}
+                className="text-sm font-semibold text-brand-lime"
               >
-                <span className="font-semibold text-[#30363c]">{c.name}</span>
-                <a
-                  href={`tel:${c.phone.replace(/\s/g, "")}`}
-                  className="text-sm font-semibold text-[#10847e]"
-                >
-                  {c.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {c.phone}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-4 rounded-xl border border-[#dfe3e6] p-4 text-sm text-[#6e787e]">
+        <p className="mt-6 text-sm text-white/60">
           Certifications: {company.certifications.join(" · ")}
-        </div>
+        </p>
       </div>
     </div>
   );
@@ -65,26 +63,36 @@ async function ContactContent({
 
 export default function ContactPage({ searchParams }: ContactPageProps) {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
-      <p className="text-sm text-[#6e787e]">
-        <Link href="/" className="hover:text-[#10847e]">
-          Home
-        </Link>{" "}
-        / Contact
-      </p>
-      <h1 className="mt-2 text-3xl font-bold text-[#30363c]">Contact Us</h1>
-      <p className="mt-2 max-w-xl text-sm text-[#6e787e]">
-        Reach our sales team for product information, pricing and distribution
-        enquiries.
-      </p>
+    <div className="pb-10">
+      <section className="bg-shell text-white">
+        <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16">
+          <p className="text-sm text-white/75">
+            <Link href="/" className="hover:text-white">
+              Home
+            </Link>{" "}
+            / Contact
+          </p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Contact Us
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-white/85">
+            Reach our sales team for product information, pricing and
+            distribution enquiries.
+          </p>
+        </div>
+      </section>
 
-      <Suspense
-        fallback={
-          <div className="mt-8 h-64 animate-pulse rounded-2xl bg-[#f5f8fa]" />
-        }
-      >
-        <ContactContent searchParams={searchParams} />
-      </Suspense>
+      <div className="px-4 sm:px-6">
+        <div className="mx-auto max-w-[1280px]">
+          <Suspense
+            fallback={
+              <div className="mt-6 h-64 animate-pulse rounded-[2.75rem] bg-white" />
+            }
+          >
+            <ContactContent searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,30 +3,29 @@ import Link from "next/link";
 type LogoProps = {
   className?: string;
   compact?: boolean;
+  light?: boolean;
 };
 
-export function Logo({ className = "", compact = false }: LogoProps) {
+export function Logo({ className = "", compact = false, light = false }: LogoProps) {
   return (
     <Link
       href="/"
-      className={`flex items-center shrink-0 ${className}`}
+      className={`flex shrink-0 flex-col leading-none ${className}`}
       aria-label="Procare Pharma and Specialities"
     >
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-bold tracking-tight text-[#1B4F9C] ${
-            compact ? "text-lg" : "text-xl sm:text-2xl"
-          }`}
-        >
-          PROCARE
-        </span>
-        <span
-          className={`font-semibold tracking-wide text-[#C2185B] uppercase ${
-            compact ? "text-[8px]" : "text-[9px] sm:text-[10px]"
-          }`}
-        >
-          Pharma and Specialities
-        </span>
+      <span
+        className={`font-extrabold tracking-tight ${
+          light ? "text-white" : "text-ink"
+        } ${compact ? "text-lg" : "text-[1.35rem] sm:text-2xl"}`}
+      >
+        PROCARE
+      </span>
+      <span
+        className={`mt-1 font-semibold uppercase tracking-[0.12em] ${
+          light ? "text-white/85" : "text-brand-deep"
+        } ${compact ? "text-[7px]" : "text-[8px] sm:text-[9px]"}`}
+      >
+        Pharma and Specialities
       </span>
     </Link>
   );

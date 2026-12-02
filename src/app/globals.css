@@ -1,40 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #30363c;
-  --pe-teal: #10847e;
-  --pe-teal-dark: #0c6b66;
-  --pe-mint: #a4d8d6;
-  --pe-green: #007f56;
-  --pe-muted: #6e787e;
-  --pe-border: #dfe3e6;
-  --pe-surface: #f5f8fa;
-  --brand-blue: #1b4f9c;
-  --brand-purple: #5b2c8a;
-  --brand-magenta: #c2185b;
+  --background: #f3f5f4;
+  --foreground: #1a2420;
+  --brand: #00ae4d;
+  --brand-hover: #009643;
+  --brand-deep: #007a3d;
+  --brand-soft: #dff5e8;
+  --brand-lime: #c8f064;
+  --ink: #1a2420;
+  --muted: #5a6a62;
+  --border: #d5e0da;
+  --surface: #ffffff;
+  --dark: #003d42;
+  --dark-soft: #015057;
+  --shell: #00ae4d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-open-sans);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-lime: var(--brand-lime);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-dark: var(--dark);
+  --color-dark-soft: var(--dark-soft);
+  --color-shell: var(--shell);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-source-serif);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-open-sans), "Open Sans", sans-serif;
 }
 
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: #c5d0d3 transparent;
+.font-serif {
+  font-family: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+}
+
+.module {
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.module-lg {
+  border-radius: 2.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .module {
+    border-radius: 2.5rem;
+  }
+  .module-lg {
+    border-radius: 3rem;
+  }
+}
+
+.green-grade {
+  filter: saturate(1.05) contrast(1.02);
 }
 
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

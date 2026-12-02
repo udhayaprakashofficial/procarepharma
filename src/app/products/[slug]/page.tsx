@@ -34,91 +34,95 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <div>
-      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
-        <p className="text-sm text-[#6e787e]">
-          <Link href="/" className="hover:text-[#10847e]">
-            Home
-          </Link>{" "}
-          /{" "}
-          <Link href="/products" className="hover:text-[#10847e]">
-            Medicines
-          </Link>{" "}
-          / {product.name}
-        </p>
+      <div className="px-4 py-10 sm:px-6">
+        <div className="module-lg px-10 py-12 sm:px-16 sm:py-16 mx-auto max-w-[1280px] bg-white">
+          <p className="text-sm text-muted">
+            <Link href="/" className="hover:text-brand-deep">
+              Home
+            </Link>{" "}
+            /{" "}
+            <Link href="/products" className="hover:text-brand-deep">
+              Products
+            </Link>{" "}
+            / {product.name}
+          </p>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-2">
-          <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-[#dfe3e6] bg-[#f5f8fa]">
-            <Image
-              src={formImages[product.form] ?? formImages.Tablet}
-              alt={`${product.name} — ${product.form}`}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 560px"
-              priority
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/55 to-transparent p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-white/90">
-                {product.form}
-              </p>
-              <p className="text-lg font-bold text-white">{product.name}</p>
-            </div>
-          </div>
-
-          <div>
-            <h1 className="text-3xl font-bold text-[#30363c]">{product.name}</h1>
-            <p className="mt-3 text-base leading-relaxed text-[#6e787e]">
-              {product.composition}
-            </p>
-
-            <dl className="mt-6 space-y-3 rounded-xl border border-[#dfe3e6] bg-[#f5f8fa] p-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-[#6e787e]">Dosage form</dt>
-                <dd className="font-semibold text-[#30363c]">{product.form}</dd>
+          <div className="mt-8 grid gap-10 lg:grid-cols-2">
+            <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-background">
+              <Image
+                src={formImages[product.form] ?? formImages.Tablet}
+                alt={`${product.name} — ${product.form}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 560px"
+                priority
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/70 to-transparent p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/90">
+                  {product.form}
+                </p>
+                <p className="text-lg font-bold text-white">{product.name}</p>
               </div>
-              {product.strength && (
+            </div>
+
+            <div>
+              <h1 className="text-3xl font-extrabold text-ink sm:text-4xl">
+                {product.name}
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                {product.composition}
+              </p>
+
+              <dl className="mt-8 space-y-3 rounded-[1.5rem] bg-background p-5 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-[#6e787e]">Strength</dt>
-                  <dd className="font-semibold text-[#30363c]">
-                    {product.strength}
+                  <dt className="text-muted">Dosage form</dt>
+                  <dd className="font-semibold text-ink">{product.form}</dd>
+                </div>
+                {product.strength && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted">Strength</dt>
+                    <dd className="font-semibold text-ink">{product.strength}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted">Therapeutic area</dt>
+                  <dd className="font-semibold text-ink">
+                    {product.therapeuticArea}
                   </dd>
                 </div>
-              )}
-              <div className="flex justify-between gap-4">
-                <dt className="text-[#6e787e]">Therapeutic area</dt>
-                <dd className="font-semibold text-[#30363c]">
-                  {product.therapeuticArea}
-                </dd>
-              </div>
-            </dl>
+              </dl>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={`/contact?product=${encodeURIComponent(product.name)}`}
-                className="rounded-full bg-[#10847e] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0c6b66]"
-              >
-                Enquire about this product
-              </Link>
-              <Link
-                href="/products"
-                className="rounded-full border border-[#dfe3e6] px-6 py-3 text-sm font-semibold text-[#30363c]"
-              >
-                Back to catalogue
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={`/contact?product=${encodeURIComponent(product.name)}`}
+                  className="rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-hover"
+                >
+                  Enquire about this product
+                </Link>
+                <Link
+                  href="/products"
+                  className="rounded-full border border-border px-6 py-3 text-sm font-bold text-ink"
+                >
+                  Back to catalogue
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-12 max-w-xl">
-          <ContactForm defaultProduct={product.name} />
+          <div className="mt-14 max-w-xl rounded-[1.75rem] border border-border p-6">
+            <ContactForm defaultProduct={product.name} />
+          </div>
         </div>
       </div>
 
-      <div className="bg-[#f5f8fa]">
-        <ProductCarousel
-          title="Related Products"
-          subtitle="You may also be interested in"
-          products={related}
-        />
+      <div className="px-4 pb-10 sm:px-6">
+        <div className="module-lg mx-auto max-w-[1280px] bg-white">
+          <ProductCarousel
+            title="Related Products"
+            subtitle="More from similar therapy areas"
+            products={related}
+          />
+        </div>
       </div>
     </div>
   );

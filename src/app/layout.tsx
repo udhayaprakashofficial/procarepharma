@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import { Manrope, Source_Serif_4 } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
@@ -26,8 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${openSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans text-[#30363c]">
+    <html
+      lang="en"
+      className={`${manrope.variable} ${sourceSerif.variable} h-full antialiased`}
+    >
+      <body
+        className={`${manrope.className} flex min-h-full flex-col bg-background text-ink`}
+      >
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

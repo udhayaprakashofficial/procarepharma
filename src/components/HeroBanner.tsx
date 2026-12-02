@@ -3,73 +3,35 @@ import Link from "next/link";
 
 export function HeroBanner() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#e8f7f6] via-white to-[#f0f4ff]">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-14">
-        <div className="relative z-10">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#10847e]">
-            Procare Pharma and Specialities
-          </p>
-          <h1 className="text-3xl font-bold leading-tight text-[#30363c] sm:text-4xl lg:text-[2.75rem]">
-            Quality medicines for every healthcare need
-          </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-[#6e787e]">
-            Tablets, capsules, softgels and injectables — gastro care,
-            antibiotics, pain relief, neuro care and more. WHO · GMP · ISO
-            9001:2015.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="rounded-full bg-[#10847e] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0c6b66]"
-            >
-              Browse Medicines
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-full border border-[#10847e] px-6 py-3 text-sm font-semibold text-[#10847e] transition hover:bg-[#e8f7f6]"
-            >
-              Contact Sales
-            </Link>
-          </div>
-        </div>
+    <section className="relative min-h-[72vh] overflow-hidden bg-dark text-white lg:min-h-[78vh]">
+      <Image
+        src="/images/stock/hero-care.jpg"
+        alt="Healthcare professionals delivering patient care"
+        fill
+        priority
+        className="green-grade object-cover"
+        sizes="100vw"
+      />
+      <div className="absolute inset-0 bg-[#003d42]/55 mix-blend-multiply" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#003d42]/90 via-[#003d42]/55 to-transparent" />
 
-        <div className="relative">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-lg ring-1 ring-[#dfe3e6]">
-            <Image
-              src="/images/hero-healthcare.jpg"
-              alt="Healthcare and pharmaceutical care illustration"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 560px"
-            />
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[
-              { title: "Gastro", img: "/images/cat-gastro.jpg" },
-              { title: "Antibiotics", img: "/images/cat-antibiotics.jpg" },
-              { title: "Pain Relief", img: "/images/cat-pain.jpg" },
-              { title: "Injectables", img: "/images/cat-injectables.jpg" },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="flex items-center gap-2 rounded-xl border border-[#dfe3e6] bg-white/90 p-2 shadow-sm backdrop-blur"
-              >
-                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg">
-                  <Image
-                    src={item.img}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="36px"
-                  />
-                </span>
-                <span className="text-[11px] font-semibold text-[#30363c]">
-                  {item.title}
-                </span>
-              </div>
-            ))}
-          </div>
+      <div className="relative mx-auto flex min-h-[72vh] max-w-[1280px] flex-col justify-end px-4 pb-24 pt-24 sm:px-6 lg:min-h-[78vh] lg:justify-center lg:pb-28">
+        <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[4rem]">
+          Advancing
+          <br />
+          Care for All
+        </h1>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+          Quality pharmaceutical specialities across therapy areas — supported
+          by WHO, GMP and ISO 9001:2015 aligned standards.
+        </p>
+        <div className="mt-8">
+          <Link
+            href="/about"
+            className="inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-deep transition hover:bg-brand-soft"
+          >
+            Know More
+          </Link>
         </div>
       </div>
     </section>

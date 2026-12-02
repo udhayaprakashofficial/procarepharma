@@ -18,24 +18,22 @@ export function ProductCarousel({
   if (!products.length) return null;
 
   return (
-    <section className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">
-      <div className="mb-4 flex items-end justify-between gap-4">
+    <section className="mx-auto w-full max-w-[1240px] px-4 py-10 sm:px-6">
+      <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#30363c] sm:text-2xl">
+          <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">
             {title}
           </h2>
-          {subtitle && (
-            <p className="mt-1 text-sm text-[#6e787e]">{subtitle}</p>
-          )}
+          {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         </div>
         <Link
           href={viewAllHref}
-          className="shrink-0 text-sm font-semibold text-[#10847e] hover:underline"
+          className="shrink-0 text-sm font-semibold text-brand-deep hover:underline"
         >
           View All
         </Link>
       </div>
-      <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
+      <div className="flex gap-4 overflow-x-auto pb-2">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

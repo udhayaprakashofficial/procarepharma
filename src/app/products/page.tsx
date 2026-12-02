@@ -20,7 +20,7 @@ type ProductsPageProps = {
 };
 
 export const metadata = {
-  title: "All Medicines",
+  title: "Our Products",
   description:
     "Browse Procare Pharma tablets, capsules, softgels and injectables.",
 };
@@ -34,8 +34,8 @@ async function ProductsContent({
   const { q, category, filter } = params;
 
   let products = getAllProducts();
-  let heading = "All Medicines";
-  let subtitle = `${products.length} products in our catalogue`;
+  let heading = "Our Products";
+  let subtitle = `${products.length} formulations across therapy areas`;
 
   if (q) {
     products = searchProducts(q);
@@ -48,34 +48,34 @@ async function ProductsContent({
     subtitle = cat?.description ?? `${products.length} products`;
   } else if (filter === "featured") {
     products = getFeaturedProducts();
-    heading = "In The Spotlight";
-    subtitle = "Featured formulations";
+    heading = "Featured Formulations";
+    subtitle = "Spotlight products from our range";
   } else if (filter === "new") {
     products = getNewLaunches();
     heading = "New Launches";
     subtitle = "Latest additions to our range";
   } else if (filter === "trending") {
     products = getTrendingProducts();
-    heading = "Trending Products";
-    subtitle = "Popular across our network";
+    heading = "Popular Products";
+    subtitle = "Frequently requested formulations";
   }
 
   return (
     <>
-      <div className="mb-6">
-        <p className="text-sm text-[#6e787e]">
-          <Link href="/" className="hover:text-[#10847e]">
+      <div className="mb-8">
+        <p className="text-sm text-muted">
+          <Link href="/" className="hover:text-brand-deep">
             Home
           </Link>{" "}
-          / Medicines
+          / Products
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-[#30363c] sm:text-3xl">
+        <h1 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">
           {heading}
         </h1>
-        <p className="mt-1 text-sm text-[#6e787e]">{subtitle}</p>
+        <p className="mt-2 text-sm text-muted">{subtitle}</p>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-8 flex flex-wrap gap-2">
         <FilterChip href="/products" active={!q && !category && !filter}>
           All
         </FilterChip>
@@ -91,20 +91,20 @@ async function ProductsContent({
       </div>
 
       {products.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#dfe3e6] bg-[#f5f8fa] p-10 text-center">
-          <p className="font-semibold text-[#30363c]">No products found</p>
-          <p className="mt-1 text-sm text-[#6e787e]">
-            Try another search or browse all medicines.
+        <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center">
+          <p className="font-semibold text-ink">No products found</p>
+          <p className="mt-1 text-sm text-muted">
+            Try another search or browse the full catalogue.
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block text-sm font-semibold text-[#10847e]"
+            className="mt-4 inline-block text-sm font-semibold text-brand-deep"
           >
             View all products
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} fullWidth />
           ))}
@@ -116,14 +116,16 @@ async function ProductsContent({
 
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
-      <Suspense
-        fallback={
-          <div className="h-64 animate-pulse rounded-xl bg-[#f5f8fa]" />
-        }
-      >
-        <ProductsContent searchParams={searchParams} />
-      </Suspense>
+    <div className="px-4 py-10 sm:px-6 sm:py-14">
+      <div className="module-lg px-10 py-12 sm:px-16 sm:py-16 mx-auto max-w-[1280px] bg-white">
+        <Suspense
+          fallback={
+            <div className="h-64 animate-pulse rounded-2xl bg-background" />
+          }
+        >
+          <ProductsContent searchParams={searchParams} />
+        </Suspense>
+      </div>
     </div>
   );
 }
@@ -140,10 +142,10 @@ function FilterChip({
   return (
     <Link
       href={href}
-      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
         active
-          ? "bg-[#10847e] text-white"
-          : "border border-[#dfe3e6] bg-white text-[#30363c] hover:border-[#10847e]"
+          ? "bg-brand text-white"
+          : "border border-border bg-background text-ink hover:border-brand"
       }`}
     >
       {children}

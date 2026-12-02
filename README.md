@@ -1,11 +1,15 @@
 # Procare Pharma and Specialities
 
-Next.js website for **Procare Pharma and Specialities** — pharmaceutical catalogue with PharmEasy-inspired UI (Open Sans, teal accents, product carousels).
+Corporate pharmaceutical website for **Procare Pharma and Specialities**.
+
+Design language is inspired by modern global pharma corporate sites (layout, typography hierarchy, green accent system) — **all content and products are Procare’s own**.
 
 ## Stack
 
-- **Frontend:** Next.js App Router, React, Tailwind CSS, Open Sans
+- **Frontend:** Next.js App Router, React, Tailwind CSS
+- **Fonts:** Plus Jakarta Sans + Libre Baskerville
 - **Backend:** Next.js Route Handlers (`/api/*`)
+- **Imagery:** Free Unsplash stock photos in `public/images/stock/`
 
 ## Getting started
 
@@ -23,18 +27,12 @@ Open [http://localhost:3000](http://localhost:3000).
 | `/api/products` | GET | List products (`?q=`, `?category=`, `?filter=featured\|new\|trending`) |
 | `/api/products/[slug]` | GET | Product detail + related |
 | `/api/categories` | GET | Categories with product counts |
-| `/api/contact` | POST | Sales enquiry (`name`, `phone`, `message`, optional `email`, `product`) |
+| `/api/contact` | POST | Sales enquiry |
 
 ## Pages
 
-- `/` — Homepage
-- `/products` — Catalogue with filters
+- `/` — Corporate homepage
+- `/products` — Catalogue
 - `/products/[slug]` — Product detail
-- `/about` — Company & certifications
+- `/about` — Company & quality
 - `/contact` — Enquiry form + sales contacts
-
-## Brand notes
-
-- Logo placeholder uses Procare blue / purple / magenta mark (replace with final logo asset later)
-- Product data lives in `src/data/products.ts`
-- Company contacts & certifications in `src/data/company.ts`
