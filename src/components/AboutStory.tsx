@@ -7,21 +7,18 @@ export function AboutStory() {
     <section className="px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-[1280px]">
         <div className="module-lg grid overflow-hidden bg-white lg:grid-cols-2">
-          <div className="px-10 py-12 sm:px-16 sm:py-16 flex flex-col justify-center bg-brand text-white">
+          <div className="procare-brand-gradient flex flex-col justify-center px-10 py-12 text-white sm:px-16 sm:py-16">
             <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
-              Our Presence
+              Who we are
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">
-              From a focused specialities vision to a growing catalogue trusted
-              by distribution partners — Procare delivers consistent
-              formulations across gastro, infection, pain, neuro care and
-              hospital injectables.
+              {company.about}
             </p>
             <Link
-              href="/products"
+              href="/about"
               className="mt-8 inline-flex w-fit rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-deep transition hover:bg-brand-soft"
             >
-              View our Product Range
+              About Procare
             </Link>
           </div>
           <div className="relative min-h-[280px] lg:min-h-full">
@@ -55,7 +52,7 @@ export function AboutStory() {
               Inspired by Patients
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-              {company.about}
+              {company.mission}
             </p>
             <Link
               href="/about"

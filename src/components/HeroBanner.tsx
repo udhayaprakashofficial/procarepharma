@@ -1,36 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
+import { company } from "@/data/company";
 
 export function HeroBanner() {
   return (
-    <section className="relative min-h-[72vh] overflow-hidden bg-dark text-white lg:min-h-[78vh]">
+    <section className="relative isolate min-h-[min(88vh,720px)] overflow-hidden bg-brand-deep text-white">
       <Image
-        src="/images/stock/hero-care.jpg"
-        alt="Healthcare professionals delivering patient care"
+        src="/images/stock/patient-care.jpg"
+        alt="Healthcare team in a clinical setting"
         fill
         priority
-        className="green-grade object-cover"
+        className="object-cover object-center"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-[#003d42]/55 mix-blend-multiply" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#003d42]/90 via-[#003d42]/55 to-transparent" />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-[#1a0f3a]/92 via-[#4829a0]/55 to-[#4829a0]/15"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-brand-deep/40 via-transparent to-transparent"
+        aria-hidden
+      />
 
-      <div className="relative mx-auto flex min-h-[72vh] max-w-[1280px] flex-col justify-end px-4 pb-24 pt-24 sm:px-6 lg:min-h-[78vh] lg:justify-center lg:pb-28">
-        <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[4rem]">
-          Advancing
-          <br />
-          Care for All
-        </h1>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
-          Quality pharmaceutical specialities across therapy areas — supported
-          by WHO, GMP and ISO 9001:2015 aligned standards.
+      <div className="relative mx-auto flex min-h-[min(88vh,720px)] max-w-[1280px] flex-col justify-center px-4 py-20 sm:px-6 lg:py-24">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">
+          {company.name}
         </p>
-        <div className="mt-8">
+        <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.25rem]">
+          Advancing care for all
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+          Pharmaceutical marketing and distribution across essential therapy
+          areas, with specialty formulations for healthcare providers.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Link
+            href="/products"
+            className="inline-flex rounded-full bg-brand-accent px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-accent-hover"
+          >
+            View products
+          </Link>
           <Link
             href="/about"
-            className="inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-deep transition hover:bg-brand-soft"
+            className="inline-flex rounded-full border border-white/60 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
           >
-            Know More
+            Know more
           </Link>
         </div>
       </div>

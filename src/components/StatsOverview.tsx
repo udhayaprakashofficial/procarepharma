@@ -10,11 +10,6 @@ export function StatsOverview() {
     { value: `${productCount}+`, label: "Products", href: "/products" },
     { value: `${therapyAreas}`, label: "Therapy Areas", href: "/products" },
     {
-      value: `${company.certifications.length}`,
-      label: "Quality Standards",
-      href: "/about#quality",
-    },
-    {
       value: `${company.contacts.length}`,
       label: "Sales Contacts",
       href: "/contact",
@@ -35,7 +30,7 @@ export function StatsOverview() {
               Human Touch.
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-3">
             {stats.map((stat) => (
               <Link key={stat.label} href={stat.href} className="group">
                 <p className="text-4xl font-extrabold text-brand sm:text-5xl">

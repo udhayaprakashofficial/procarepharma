@@ -5,7 +5,6 @@ import { PurposeSection } from "@/components/PurposeSection";
 import { StatsOverview } from "@/components/StatsOverview";
 import { BusinessSection } from "@/components/BusinessSection";
 import { FeaturedProducts } from "@/components/FeaturedProducts";
-import { QualitySection } from "@/components/QualitySection";
 import { ContactCTA } from "@/components/ContactCTA";
 import { getFeaturedProducts } from "@/lib/products";
 
@@ -21,7 +20,6 @@ export default function HomePage() {
       <StatsOverview />
       <BusinessSection />
       <FeaturedProducts products={featured} />
-      <QualitySection />
       <ContactCTA />
     </>
   );

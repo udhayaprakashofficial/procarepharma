@@ -16,10 +16,10 @@ export function BusinessSection() {
               src="/images/stock/office-team.jpg"
               alt=""
               fill
-              className="green-grade object-cover"
+              className="procare-photo-tint object-cover"
               sizes="1280px"
             />
-            <div className="absolute inset-0 bg-[#003d42]/72" />
+            <div className="absolute inset-0 bg-dark/75" />
           </div>
           <div className="px-10 py-12 sm:px-16 sm:py-16 relative text-white">
             <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">

@@ -9,17 +9,17 @@ export function PurposeSection() {
         <div className="module-lg relative overflow-hidden">
           <div className="absolute inset-0">
             <Image
-              src="/images/stock/nature-green.jpg"
+              src="/images/stock/office-team.jpg"
               alt=""
               fill
               className="object-cover"
               sizes="1280px"
             />
-            <div className="absolute inset-0 bg-[#003d42]/78" />
+            <div className="absolute inset-0 bg-dark/80" />
           </div>
           <div className="px-10 py-12 sm:px-16 sm:py-16 relative grid gap-10 text-white lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-lime">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
                 Our Purpose
               </p>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">

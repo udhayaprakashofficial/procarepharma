@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
-import { formImages } from "@/data/company";
+import { getProductImageUrl, hasProductPackshot } from "@/lib/products";
 
 const formColors: Record<string, string> = {
   Tablet: "bg-brand-soft text-brand-deep",
-  Capsule: "bg-[#e8f1ff] text-[#2f5fad]",
-  "Softgel Capsule": "bg-[#f3eefc] text-[#5b3fa0]",
-  Injection: "bg-[#ffecec] text-[#c23b3b]",
+  Capsule: "bg-[#ede8f7] text-brand",
+  "Softgel Capsule": "bg-[#fce8f3] text-brand-accent",
+  Injection: "bg-[#f3e8ff] text-brand-deep",
 };
 
 type ProductCardProps = {
@@ -16,7 +16,8 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product, fullWidth = false }: ProductCardProps) {
-  const imageSrc = formImages[product.form] ?? formImages.Tablet;
+  const imageSrc = getProductImageUrl(product);
+  const packshot = hasProductPackshot(product);
 
   return (
     <Link
@@ -27,12 +28,16 @@ export function ProductCard({ product, fullWidth = false }: ProductCardProps) {
           : "min-w-[200px] w-[200px] sm:min-w-[220px] sm:w-[220px] shrink-0"
       }`}
     >
-      <div className="relative h-40 overflow-hidden bg-white">
+      <div
+        className={`relative h-44 overflow-hidden ${packshot ? "bg-[#f4f6f8] p-3" : "bg-white"}`}
+      >
         <Image
           src={imageSrc}
-          alt={`${product.name} — ${product.form}`}
+          alt={`${product.name} — Procare Pharma pack`}
           fill
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className={`transition duration-500 group-hover:scale-[1.03] ${
+            packshot ? "object-contain" : "object-cover group-hover:scale-105"
+          }`}
           sizes="220px"
         />
         {product.newLaunch && (

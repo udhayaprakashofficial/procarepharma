@@ -27,35 +27,34 @@ async function ContactContent({
       </div>
 
       <div className="module px-10 py-12 sm:px-16 sm:py-16 bg-dark text-white">
-        <h2 className="text-lg font-extrabold">Email</h2>
+        <h2 className="text-lg font-extrabold">Chennai office</h2>
         <a
           href={`mailto:${company.email}`}
-          className="mt-2 inline-block font-semibold text-brand-lime hover:underline"
+          className="mt-2 block font-semibold text-brand-accent hover:underline"
         >
           {company.email}
         </a>
-
-        <h2 className="mt-8 text-lg font-extrabold">Sales contacts</h2>
-        <ul className="mt-4 space-y-3">
-          {company.contacts.map((c) => (
-            <li
-              key={c.phone}
-              className="flex items-center justify-between gap-3 rounded-xl bg-white/8 px-4 py-3 ring-1 ring-white/10"
-            >
-              <span className="font-semibold">{c.name}</span>
+        <ul className="mt-4 space-y-2 text-sm text-white/90">
+          {company.office.mobiles.map((phone) => (
+            <li key={phone}>
               <a
-                href={`tel:${c.phone.replace(/\s/g, "")}`}
-                className="text-sm font-semibold text-brand-lime"
+                href={`tel:${phone.replace(/\s/g, "")}`}
+                className="font-semibold text-brand-accent hover:underline"
               >
-                {c.phone}
+                {phone}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={`tel:${company.office.landline.replace(/-/g, "")}`}
+              className="font-semibold text-brand-accent hover:underline"
+            >
+              {company.office.landline}
+            </a>
+          </li>
         </ul>
 
-        <p className="mt-6 text-sm text-white/60">
-          Certifications: {company.certifications.join(" · ")}
-        </p>
       </div>
     </div>
   );
@@ -64,7 +63,7 @@ async function ContactContent({
 export default function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <div className="pb-10">
-      <section className="bg-shell text-white">
+      <section className="procare-brand-gradient text-white">
         <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16">
           <p className="text-sm text-white/75">
             <Link href="/" className="hover:text-white">

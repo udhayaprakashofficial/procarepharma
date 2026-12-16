@@ -1,4 +1,14 @@
+import { formImages } from "@/data/company";
 import { products, type Product } from "@/data/products";
+
+export function getProductImageUrl(product: Product): string {
+  if (product.image) return product.image;
+  return formImages[product.form] ?? formImages.Tablet;
+}
+
+export function hasProductPackshot(product: Product): boolean {
+  return Boolean(product.image);
+}
 
 export function getAllProducts(): Product[] {
   return products;

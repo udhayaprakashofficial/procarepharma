@@ -144,8 +144,8 @@ function FilterChip({
       href={href}
       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
         active
-          ? "bg-brand text-white"
-          : "border border-border bg-background text-ink hover:border-brand"
+          ? "procare-brand-gradient text-white shadow-sm"
+          : "border border-border bg-background text-ink hover:border-brand hover:bg-brand-soft"
       }`}
     >
       {children}

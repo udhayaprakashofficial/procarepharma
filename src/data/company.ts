@@ -2,9 +2,14 @@ export const company = {
   name: "Procare Pharma and Specialities",
   shortName: "Procare",
   tagline: "Quality medicines. Trusted care.",
+  founded: 2022,
+  headquarters: "Chennai, India",
   email: "procarepharmachennai@gmail.com",
-  phonePrimary: "73059 06045",
-  certifications: ["WHO", "GMP", "ISO 9001:2015"],
+  phonePrimary: "+91 99626 60577",
+  office: {
+    mobiles: ["+91 99626 60577", "+91 95147 85121"],
+    landline: "044-40068438",
+  },
   contacts: [
     { name: "M. Lakshmi", phone: "73059 06045" },
     { name: "R. Aswini", phone: "63803 25618" },
@@ -12,10 +17,50 @@ export const company = {
     { name: "Bogasamy", phone: "63804 71832" },
     { name: "E. Sugumar", phone: "88381 14545" },
   ],
+  whoWeAre:
+    "Founded in 2022 and headquartered in Chennai, Procare Pharma and Specialities is a dedicated pharmaceutical marketing and distribution company committed to improving healthcare accessibility. Since our inception, we have focused on bridging the gap between certified manufacturers and healthcare providers, delivering reliable, high-quality medicinal formulations across the region.",
+  mission:
+    "To ensure safe, effective, and timely access to quality pharmaceutical and specialty healthcare products while maintaining the highest standards of regulatory compliance and integrity.",
+  vision:
+    "To become a trusted and preferred pharmaceutical partner across India, recognized for our uncompromising quality standards, transparent business practices, and strong healthcare network.",
   about:
-    "Procare Pharma and Specialities is a trusted pharmaceutical company delivering quality medicines across therapeutic segments — from gastro care and antibiotics to injectables, vitamins, and specialty formulations. We are committed to WHO, GMP, and ISO standards.",
+    "Founded in 2022 in Chennai, Procare Pharma and Specialities connects certified manufacturers with healthcare providers through dependable marketing, distribution, and specialty formulation supply.",
   purpose:
-    "We deliver dependable pharmaceutical specialities that support clinicians and patients with consistent quality, clear composition, and reliable supply.",
+    "To ensure safe, effective, and timely access to quality pharmaceutical and specialty healthcare products while maintaining the highest standards of regulatory compliance and integrity.",
+  whatWeDo: [
+    {
+      title: "Pharmaceutical marketing & distribution",
+      description:
+        "Partnering with leading distributors and healthcare institutions to ensure consistent product availability.",
+    },
+    {
+      title: "Specialty formulations & injectables",
+      description:
+        "Providing a curated range of medicinal products, including specialized tablets, respiratory care, and injectable formulations.",
+    },
+    {
+      title: "Quality-assured sourcing",
+      description:
+        "Collaborating exclusively with WHO-GMP and ISO-certified manufacturing facilities to guarantee product safety, stability, and shelf life.",
+    },
+  ],
+  whyChooseUs: [
+    {
+      title: "Strict quality compliance",
+      description:
+        "Every product batch is sourced from certified manufacturers and adheres to rigorous regulatory, FSSAI, and drug licensing standards.",
+    },
+    {
+      title: "Dependable supply chain",
+      description:
+        "Efficient inventory management and timely logistics ensure uninterrupted supply for our distribution partners.",
+    },
+    {
+      title: "Transparent partnerships",
+      description:
+        "Built on ethical business practices, accurate documentation, and long-term mutual growth.",
+    },
+  ],
 } as const;
 
 export const megaNav = [
@@ -24,13 +69,8 @@ export const megaNav = [
     href: "/about",
     columns: [
       [
-        { label: "Our Story", href: "/about" },
-        { label: "Our Purpose", href: "/about#purpose" },
-        { label: "Quality Standards", href: "/about#quality" },
-      ],
-      [
-        { label: "Certifications", href: "/about#quality" },
-        { label: "Sales Network", href: "/contact" },
+        { label: "Who We Are", href: "/about#who-we-are" },
+        { label: "Mission & Vision", href: "/about#mission-vision" },
       ],
     ],
   },
@@ -52,41 +92,29 @@ export const megaNav = [
       ],
     ],
   },
-  {
-    label: "Quality",
-    href: "/about#quality",
-    columns: [
-      [
-        { label: "WHO Alignment", href: "/about#quality" },
-        { label: "GMP Practices", href: "/about#quality" },
-        { label: "ISO 9001:2015", href: "/about#quality" },
-      ],
-    ],
-  },
 ] as const;
 
 export const navLinks = [
   { label: "About Us", href: "/about" },
   { label: "Our Products", href: "/products" },
-  { label: "Quality", href: "/about#quality" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const purposePillars = [
   {
-    title: "Relief through quality",
+    title: "Marketing & distribution",
     description:
-      "Formulations across gastro, pain, respiratory and infection care — built for everyday clinical use.",
+      "Partnering with distributors and healthcare institutions for consistent product availability.",
   },
   {
-    title: "Access that scales",
+    title: "Specialty & injectables",
     description:
-      "A growing catalogue of tablets, capsules, softgels and injectables for distribution partners.",
+      "Tablets, respiratory care, and hospital injectables curated for clinical needs.",
   },
   {
-    title: "Standards first",
+    title: "Certified sourcing",
     description:
-      "Aligned with WHO, GMP and ISO 9001:2015 expectations for manufacturing and quality systems.",
+      "WHO-GMP and ISO-certified manufacturing partners for safety, stability, and shelf life.",
   },
 ] as const;
 
@@ -95,28 +123,28 @@ export const categories = [
     id: "gastro",
     name: "Gastro Care",
     description: "Pantoprazole, Rabeprazole & combinations",
-    color: "#e8f7ee",
+    color: "#f0eaf8",
     image: "/images/stock/medicines.jpg",
   },
   {
     id: "respiratory",
     name: "Respiratory",
     description: "Asthma, allergy & lung care",
-    color: "#eef6ff",
+    color: "#ede8f7",
     image: "/images/stock/patient-care.jpg",
   },
   {
     id: "antibiotics",
     name: "Antibiotics",
     description: "Oral & injectable antibiotics",
-    color: "#fff4ec",
+    color: "#fce8f3",
     image: "/images/stock/capsules.jpg",
   },
   {
     id: "pain-relief",
     name: "Pain & Inflammation",
     description: "NSAIDs, muscle relaxants & enzymes",
-    color: "#fff0f0",
+    color: "#f5e8f8",
     image: "/images/stock/medicines.jpg",
   },
   {
@@ -130,7 +158,7 @@ export const categories = [
     id: "supplements",
     name: "Vitamins & Supplements",
     description: "Multivitamins, minerals & nutraceuticals",
-    color: "#f0fff4",
+    color: "#f3edf9",
     image: "/images/stock/capsules.jpg",
   },
   {
@@ -151,14 +179,14 @@ export const categories = [
     id: "joint-care",
     name: "Joint Care",
     description: "Collagen & orthopaedic support",
-    color: "#fff8e8",
+    color: "#fff0f5",
     image: "/images/stock/medicines.jpg",
   },
   {
     id: "tablets-capsules",
     name: "Tablets & Capsules",
     description: "Oral solid dosage forms",
-    color: "#e8f7ee",
+    color: "#f0eaf8",
     image: "/images/stock/capsules.jpg",
   },
 ] as const;

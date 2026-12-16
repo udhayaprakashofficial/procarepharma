@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Manrope, Source_Serif_4 } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Procare Pharma",
   },
   description:
-    "Procare Pharma and Specialities — WHO, GMP & ISO 9001:2015 certified medicines. Tablets, capsules, softgels and injectables.",
+    "Procare Pharma and Specialities — Chennai-based pharmaceutical marketing & distribution. Tablets, capsules, softgels and injectables.",
 };
 
 export default function RootLayout({
@@ -35,13 +35,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body
-        className={`${manrope.className} flex min-h-full flex-col bg-background text-ink`}
+        className={`${inter.className} flex min-h-full flex-col bg-background text-ink`}
       >
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 w-full overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>

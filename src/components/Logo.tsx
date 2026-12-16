@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type LogoProps = {
@@ -6,26 +7,33 @@ type LogoProps = {
   light?: boolean;
 };
 
+const LOGO_SRC = "/images/procare-logo.jpg";
+
 export function Logo({ className = "", compact = false, light = false }: LogoProps) {
+  const w = compact ? 172 : 196;
+  const h = compact ? 40 : 44;
+
   return (
     <Link
       href="/"
-      className={`flex shrink-0 flex-col leading-none ${className}`}
-      aria-label="Procare Pharma and Specialities"
+      className={`inline-flex shrink-0 items-center ${className}`}
+      aria-label="Procare Pharma and Specialities — Home"
     >
       <span
-        className={`font-extrabold tracking-tight ${
-          light ? "text-white" : "text-ink"
-        } ${compact ? "text-lg" : "text-[1.35rem] sm:text-2xl"}`}
+        className={
+          light
+            ? "inline-flex items-center rounded-xl bg-white px-3 py-2 shadow-[0_4px_14px_rgba(0,0,0,0.12)]"
+            : "inline-flex items-center"
+        }
       >
-        PROCARE
-      </span>
-      <span
-        className={`mt-1 font-semibold uppercase tracking-[0.12em] ${
-          light ? "text-white/85" : "text-brand-deep"
-        } ${compact ? "text-[7px]" : "text-[8px] sm:text-[9px]"}`}
-      >
-        Pharma and Specialities
+        <Image
+          src={LOGO_SRC}
+          alt=""
+          width={w}
+          height={h}
+          className="block h-9 w-auto max-w-[196px] object-contain object-left sm:h-10"
+          priority
+        />
       </span>
     </Link>
   );

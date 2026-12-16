@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/ContactForm";
 import { ProductCarousel } from "@/components/ProductCarousel";
-import { formImages } from "@/data/company";
-import { getProductBySlug, getRelatedProducts } from "@/lib/products";
+import {
+  getProductBySlug,
+  getProductImageUrl,
+  getRelatedProducts,
+  hasProductPackshot,
+} from "@/lib/products";
 import { products } from "@/data/products";
 
 type PageProps = {
@@ -31,6 +35,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
   if (!product) notFound();
 
   const related = getRelatedProducts(product);
+  const imageSrc = getProductImageUrl(product);
+  const packshot = hasProductPackshot(product);
 
   return (
     <div>
@@ -48,21 +54,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </p>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-2">
-            <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-background">
+            <div
+              className={`relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[2rem] ${
+                packshot ? "bg-[#f4f6f8] p-6 sm:p-10" : "bg-background"
+              }`}
+            >
               <Image
-                src={formImages[product.form] ?? formImages.Tablet}
-                alt={`${product.name} — ${product.form}`}
+                src={imageSrc}
+                alt={`${product.name} — Procare Pharma`}
                 fill
-                className="object-cover"
+                className={packshot ? "object-contain" : "object-cover"}
                 sizes="(max-width: 1024px) 100vw, 560px"
                 priority
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/70 to-transparent p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/90">
-                  {product.form}
-                </p>
-                <p className="text-lg font-bold text-white">{product.name}</p>
-              </div>
+              {!packshot && (
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/70 to-transparent p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-white/90">
+                    {product.form}
+                  </p>
+                  <p className="text-lg font-bold text-white">{product.name}</p>
+                </div>
+              )}
             </div>
 
             <div>

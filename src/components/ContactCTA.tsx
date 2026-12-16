@@ -12,10 +12,10 @@ export function ContactCTA() {
               src="/images/stock/patient-care.jpg"
               alt=""
               fill
-              className="object-cover"
+              className="procare-photo-tint object-cover"
               sizes="1280px"
             />
-            <div className="absolute inset-0 bg-brand/88" />
+            <div className="procare-brand-gradient absolute inset-0" />
           </div>
           <div className="px-10 py-12 sm:px-16 sm:py-16 relative text-white">
             <h2 className="max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">

@@ -5,30 +5,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="mt-auto bg-dark text-white">
-      <div className="border-b border-white/10 bg-brand">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
-              Recognitions
-            </p>
-            <p className="mt-2 max-w-md text-lg font-bold leading-snug text-white sm:text-xl">
-              WHO · GMP · ISO 9001:2015 aligned pharmaceutical specialities
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {company.certifications.map((cert) => (
-              <span
-                key={cert}
-                className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/25"
-              >
-                {cert}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <Logo light compact />
           <div className="mt-5 space-y-2 text-sm text-white/75">
@@ -39,20 +16,26 @@ export function Footer() {
               <MailIcon />
               {company.email}
             </a>
+            {company.office.mobiles.map((phone) => (
+              <a
+                key={phone}
+                href={`tel:${phone.replace(/\s/g, "")}`}
+                className="flex items-center gap-2 hover:text-white"
+              >
+                <PhoneIcon />
+                {phone}
+              </a>
+            ))}
             <a
-              href={`tel:${company.phonePrimary.replace(/\s/g, "")}`}
-              className="flex items-center gap-2 hover:text-white"
+              href={`tel:${company.office.landline.replace(/-/g, "")}`}
+              className="block pl-5 text-xs text-white/60 hover:text-white"
             >
-              <PhoneIcon />
-              {company.phonePrimary}
+              {company.office.landline}
             </a>
           </div>
           <div className="mt-6 space-y-2 text-xs font-bold uppercase tracking-[0.14em]">
-            <Link href="/contact" className="block hover:text-brand-lime">
+            <Link href="/contact" className="block hover:text-brand-accent">
               Contact Us
-            </Link>
-            <Link href="/about#quality" className="block hover:text-brand-lime">
-              Quality Advisory
             </Link>
           </div>
         </div>
@@ -70,16 +53,6 @@ export function Footer() {
             <li>
               <Link href="/about#purpose" className="hover:text-white">
                 Our Purpose
-              </Link>
-            </li>
-            <li>
-              <Link href="/about#quality" className="hover:text-white">
-                Quality in Action
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-white">
-                Sales Network
               </Link>
             </li>
           </ul>
@@ -104,23 +77,6 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em]">
-            Quality
-          </h3>
-          <ul className="space-y-2.5 text-sm text-white/75">
-            {company.certifications.map((cert) => (
-              <li key={cert}>
-                <Link href="/about#quality" className="hover:text-white">
-                  {cert}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/products" className="hover:text-white">
-                Full Catalogue
-              </Link>
-            </li>
-          </ul>
           <h3 className="mb-3 mt-8 text-xs font-bold uppercase tracking-[0.16em]">
             Partnership
           </h3>
@@ -131,31 +87,11 @@ export function Footer() {
             Distribution Enquiry
           </Link>
         </div>
-
-        <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em]">
-            Sales Contacts
-          </h3>
-          <ul className="space-y-3 text-sm text-white/75">
-            {company.contacts.map((c) => (
-              <li key={c.phone}>
-                <span className="block font-semibold text-white">{c.name}</span>
-                <a
-                  href={`tel:${c.phone.replace(/\s/g, "")}`}
-                  className="hover:text-brand-lime"
-                >
-                  {c.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© 2026 {company.name}. All Rights Reserved.</p>
-          <p>{company.certifications.join(" · ")}</p>
         </div>
       </div>
     </footer>

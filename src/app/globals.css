@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f5f4;
-  --foreground: #1a2420;
-  --brand: #00ae4d;
-  --brand-hover: #009643;
-  --brand-deep: #007a3d;
-  --brand-soft: #dff5e8;
-  --brand-lime: #c8f064;
-  --ink: #1a2420;
-  --muted: #5a6a62;
-  --border: #d5e0da;
+  --background: #faf5f2;
+  --foreground: #1f1633;
+  --brand: #4829a0;
+  --brand-hover: #3b2285;
+  --brand-deep: #2e1a66;
+  --brand-soft: #f0eaf8;
+  --brand-accent: #d81b8c;
+  --brand-accent-hover: #b81676;
+  --ink: #1f1633;
+  --muted: #5c5470;
+  --border: #e5dde8;
   --surface: #ffffff;
-  --dark: #003d42;
-  --dark-soft: #015057;
-  --shell: #00ae4d;
+  --dark: #2a1858;
+  --dark-soft: #3a2570;
+  --shell: #4829a0;
+  --peach: #fff3ee;
+  --panel-gradient: linear-gradient(135deg, #4829a0 0%, #5c2db8 45%, #d81b8c 100%);
 }
 
 @theme inline {
@@ -24,7 +27,8 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
-  --color-brand-lime: var(--brand-lime);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -32,17 +36,56 @@
   --color-dark: var(--dark);
   --color-dark-soft: var(--dark-soft);
   --color-shell: var(--shell);
-  --font-sans: var(--font-manrope);
-  --font-serif: var(--font-source-serif);
+  --color-peach: var(--peach);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-montserrat);
+}
+
+html {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: clip;
 }
 
 .font-serif {
-  font-family: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  }
+}
+
+@layer components {
+  .procare-photo-tint {
+    filter: saturate(0.85) sepia(0.12) hue-rotate(248deg) brightness(0.95);
+  }
+
+  .procare-brand-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #4829a0 0%,
+      #5c2db8 45%,
+      #d81b8c 100%
+    );
+  }
+
+  .procare-header-gradient {
+    background-image: linear-gradient(
+      90deg,
+      #4829a0 0%,
+      #5528b5 40%,
+      #6b1f8f 100%
+    );
+  }
 }
 
 .module {
@@ -62,10 +105,6 @@ body {
   .module-lg {
     border-radius: 3rem;
   }
-}
-
-.green-grade {
-  filter: saturate(1.05) contrast(1.02);
 }
 
 .line-clamp-2 {
